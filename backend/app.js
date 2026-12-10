@@ -13,6 +13,8 @@ const userRoutes = require('./routes/user.routes');
 const adminRoutes = require('./routes/admin.routes');
 const projectRoutes = require('./routes/project.routes');
 const reportRoutes = require('./routes/report.routes');
+const scanRoutes = require('./routes/scan.routes');
+const vulnerabilityRoutes = require('./routes/vulnerability.routes');
 
 ensureDirExists(AVATARS_DIR);
 ensureDirExists(SUBMISSIONS_DIR);
@@ -56,6 +58,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/vulnerabilities', vulnerabilityRoutes);
+app.use('/api', scanRoutes);
 app.use('/api', reportRoutes);
 
 app.use(notFoundHandler);
