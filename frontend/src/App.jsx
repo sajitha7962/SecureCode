@@ -8,7 +8,11 @@ import Dashboard from './pages/Dashboard';
 import Projects from './pages/Projects';
 import ProjectDetails from './pages/ProjectDetails';
 import UploadCode from './pages/UploadCode';
+import ScanDetails from './pages/ScanDetails';
+import VulnerabilityDetails from './pages/VulnerabilityDetails';
+import Reports from './pages/Reports';
 import Profile from './pages/Profile';
+import Admin from './pages/Admin';
 
 function App() {
     return (
@@ -50,10 +54,42 @@ function App() {
                         }
                     />
                     <Route
+                        path="/scans/:scanId"
+                        element={
+                            <ProtectedRoute>
+                                <ScanDetails />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/vulnerabilities/:vulnerabilityId"
+                        element={
+                            <ProtectedRoute>
+                                <VulnerabilityDetails />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/reports"
+                        element={
+                            <ProtectedRoute>
+                                <Reports />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
                         path="/profile"
                         element={
                             <ProtectedRoute>
                                 <Profile />
+                            </ProtectedRoute>
+                        }
+                    />
+                    <Route
+                        path="/admin"
+                        element={
+                            <ProtectedRoute allowedRoles={['admin']}>
+                                <Admin />
                             </ProtectedRoute>
                         }
                     />
