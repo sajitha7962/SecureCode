@@ -11,6 +11,8 @@ const { AVATARS_DIR, SUBMISSIONS_DIR, REPORTS_DIR } = require('./utils/constants
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
 const adminRoutes = require('./routes/admin.routes');
+const projectRoutes = require('./routes/project.routes');
+const reportRoutes = require('./routes/report.routes');
 
 ensureDirExists(AVATARS_DIR);
 ensureDirExists(SUBMISSIONS_DIR);
@@ -53,6 +55,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/projects', projectRoutes);
+app.use('/api', reportRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

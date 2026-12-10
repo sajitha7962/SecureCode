@@ -1,5 +1,10 @@
+const path = require('path');
 const multer = require('multer');
-const { MAX_AVATAR_FILE_SIZE } = require('../utils/constants');
+const {
+    ALLOWED_SOURCE_EXTENSIONS,
+    MAX_AVATAR_FILE_SIZE,
+    MAX_ZIP_UNCOMPRESSED_SIZE
+} = require('../utils/constants');
 
 const avatarStorage = multer.memoryStorage();
 
@@ -33,4 +38,38 @@ const uploadAvatar = (req, res, next) => {
     });
 };
 
-module.exports = { uploadAvatar };
+const sourceFileFilter = (req, file, cb) => {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    const allowedWithZip = [...ALLOWED_SOURCE_EXTENSIONS, '.zip'];
+    if (allowedWithZip.includes(ext)) {
+        cb(null, true);
+    } else {
+        cb(new Error(`Unsupported file type. Allowed: ${allowedWithZip.join(', ')}`), false);
+    }
+};
+
+const sourceUploader = multer({
+    storage: multer.memoryStorage(),
+    fileFilter: sourceFileFilter,
+    limits: { fileSize: MAX_ZIP_UNCOMPRESSED_SIZE }
+});
+
+const uploadSourceCode = (req, res, next) => {
+    sourceUploader.single('file')(req, res, (err) => {
+        if (err instanceof multer.MulterError) {
+            if (err.code === 'LIMIT_FILE_SIZE') {
+                return res.status(400).json({ message: 'Uploaded file must not exceed 10 MB' });
+            }
+            return res.status(400).json({ message: err.message });
+        }
+        if (err) {
+            return res.status(400).json({ message: err.message });
+        }
+        next();
+    });
+};
+
+module.exports = {
+    uploadAvatar,
+    uploadSourceCode
+};
