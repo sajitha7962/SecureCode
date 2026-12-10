@@ -8,6 +8,10 @@ const { notFoundHandler, errorHandler } = require('./middlewares/error.middlewar
 const { ensureDirExists } = require('./utils/pathSafety');
 const { AVATARS_DIR, SUBMISSIONS_DIR, REPORTS_DIR } = require('./utils/constants');
 
+const authRoutes = require('./routes/auth.routes');
+const userRoutes = require('./routes/user.routes');
+const adminRoutes = require('./routes/admin.routes');
+
 ensureDirExists(AVATARS_DIR);
 ensureDirExists(SUBMISSIONS_DIR);
 ensureDirExists(REPORTS_DIR);
@@ -45,6 +49,10 @@ app.get('/', (req, res) => {
 app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'ok', service: 'securecode-backend' });
 });
+
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
