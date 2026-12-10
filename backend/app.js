@@ -11,6 +11,7 @@ const { AVATARS_DIR, SUBMISSIONS_DIR, REPORTS_DIR } = require('./utils/constants
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
 const adminRoutes = require('./routes/admin.routes');
+const dashboardRoutes = require('./routes/dashboard.routes');
 const projectRoutes = require('./routes/project.routes');
 const reportRoutes = require('./routes/report.routes');
 const scanRoutes = require('./routes/scan.routes');
@@ -57,6 +58,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/vulnerabilities', vulnerabilityRoutes);
 app.use('/api', scanRoutes);
