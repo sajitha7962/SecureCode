@@ -22,6 +22,7 @@ ensureDirExists(SUBMISSIONS_DIR);
 ensureDirExists(REPORTS_DIR);
 
 const app = express();
+app.set('trust proxy', 1);
 
 const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
     .split(',')
